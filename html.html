@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Connect</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f5f6fa; color: #333; }
+
+    header {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    nav {
+      background: #00b4d8;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section { padding: 40px 20px; text-align: center; }
+    footer {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0077b6;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .form-box, .chat-box, .profile-box, .jobs-box, .contact-box {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button { background: #0077b6; color: white; cursor: pointer; }
+
+    .hidden { display: none; }
+
+    .chat-area {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .msg {
+      background: #e7f5ff;
+      padding: 5px 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Freelance Connect</h1>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('login')">Login</a>
+    <a href="#" onclick="showPage('chat')">Chat</a>
+    <a href="#" onclick="showPage('jobs')">Jobs</a>
+    <a href="#" onclick="showPage('profile')">Profile</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="page">
+    <h2>Welcome to Freelance Connect</h2>
+    <p>Find jobs, connect with clients, and grow your career from anywhere.</p>
+    <a href="#" class="btn" onclick="showPage('login')">Get Started</a>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="page hidden">
+    <div class="form-box">
+      <h2>Register / Login</h2>
+      <input type="text" placeholder="Full Name" />
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button onclick="alert('You registered successfully!')">Register</button>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat" class="page hidden">
+    <div class="chat-box">
+      <h2>Chat Room</h2>
+      <div class="chat-area" id="chatArea"></div>
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="jobs" class="page hidden">
+    <div class="jobs-box">
+      <h2>Available Jobs</h2>
+      <div>
+        <h4>🌐 Web Developer</h4>
+        <p>Build modern responsive websites for clients.</p>
+        <button>Apply</button>
+      </div>
+      <hr>
+      <div>
+        <h4>🎨 Graphic Designer</h4>
+        <p>Create visual designs and branding materials.</p>
+        <button>Apply</button>
+      </div>
+      <hr>
+      <div>
+        <h4>📱 App Developer</h4>
+        <p>Develop Android & iOS applications.</p>
+        <button>Apply</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page hidden">
+    <div class="profile-box">
+      <img src="https://via.placeholder.com/120" alt="User" style="border-radius:50%; margin-bottom:10px;">
+      <h3>John Doe</h3>
+      <p>Full-Stack Developer | johndoe@gmail.com</p>
+      <button>Edit Profile</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page hidden">
+    <div class="contact-box">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Freelance Connect | All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function sendMessage() {
+      const chatArea = document.getElementById('chatArea');
+      const chatInput = document.getElementById('chatInput');
+      if (chatInput.value.trim() !== '') {
+        const msg = document.createElement('div');
+        msg.className = 'msg';
+        msg.textContent = chatInput.value;
+        chatArea.appendChild(msg);
+        chatInput.value = '';
+        chatArea.scrollTop = chatArea.scrollHeight;
+      }
+    }
+  </script>
+
+</body>
+</html>
